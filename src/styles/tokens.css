@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Design System Tokens — 3-Color Editorial Palette
+   1. Warm Matte Carbon (Base)
+   2. Warm Ivory & Stone (Ink & Primary Controls)
+   3. Muted Light Orange (Restrained First-Glance Highlight)
+   ========================================================================== */
+
+:root {
+  /* --- Primitive Palette --- */
+  --raw-carbon-950: #09090b;
+  --raw-carbon-900: #111113;
+  --raw-carbon-800: #18181b;
+  --raw-carbon-700: #222226;
+
+  --raw-ivory-50: #f4f3ef;
+  --raw-stone-300: #a8a6a0;
+  --raw-stone-500: #787670;
+
+  /* Muted light orange highlight — not neon, not overly vibrant */
+  --raw-apricot-300: #e8a87c;
+  --raw-apricot-200: #f0be99;
+
+  /* Understated semantic status */
+  --raw-sage-400: #7bc49e;
+  --raw-coral-400: #e58a8a;
+
+  /* --- Semantic Surface & Text Tokens --- */
+  --bg-canvas: var(--raw-carbon-950);
+  --bg-surface: var(--raw-carbon-900);
+  --bg-elevated: var(--raw-carbon-800);
+  --bg-glass: rgba(9, 9, 11, 0.84);
+  --bg-card-hover: var(--raw-carbon-700);
+
+  --text-primary: var(--raw-ivory-50);
+  --text-secondary: var(--raw-stone-300);
+  --text-muted: var(--raw-stone-500);
+  --text-inverse: var(--raw-carbon-950);
+
+  /* --- Semantic Highlight & Status Tokens --- */
+  --accent-highlight: var(--raw-apricot-300);
+  --accent-highlight-hover: var(--raw-apricot-200);
+  --accent-highlight-soft: rgba(232, 168, 124, 0.11);
+  --accent-highlight-border: rgba(232, 168, 124, 0.3);
+
+  --status-success: var(--raw-sage-400);
+  --status-danger: var(--raw-coral-400);
+
+  /* --- Borders & Focus --- */
+  --border-subtle: rgba(244, 243, 239, 0.09);
+  --border-strong: rgba(244, 243, 239, 0.18);
+  --focus-ring: var(--raw-apricot-300);
+
+  /* --- Radii --- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-pill: 9999px;
+
+  /* --- Architectural Shadows --- */
+  --shadow-elevated: 0 20px 50px -20px rgba(0, 0, 0, 0.72);
+}
