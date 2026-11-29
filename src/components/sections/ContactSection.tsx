@@ -4,7 +4,6 @@ import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
-  ArrowUpRight,
   Check,
   CheckCircle2,
   Copy,
@@ -213,26 +212,6 @@ export function ContactSection() {
                   >
                     {copied ? `Copied ${PROFILE.email}` : ""}
                   </span>
-                </div>
-
-                <div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
-                  <p className="mb-2.5 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
-                    Socials
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    {PROFILE.socials.map((social) => (
-                      <a
-                        key={social.label}
-                        href={social.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex min-h-[40px] items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-highlight)] hover:text-[var(--text-primary)]"
-                      >
-                        <span>{social.label}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
                 </div>
               </div>
             </Reveal>

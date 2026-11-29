@@ -48,6 +48,16 @@ export function Footer() {
           </Button>
         </div>
       </div>
+
+      <div className="border-t border-[var(--border-subtle)]">
+        <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8">
+          <p className="font-mono text-xs text-[var(--text-muted)]">
+            <span className="text-[var(--accent-highlight)]">Note:</span> This
+            website is currently unfinished and still a work in progress — some
+            projects and details are placeholders.
+          </p>
+        </div>
+      </div>
     </footer>
   );
 }
