@@ -3,8 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "motion/react";
-import { ArrowUpRight, FolderOpen, Github } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  FolderOpen,
+  Github,
+} from "lucide-react";
 import {
   PROJECTS,
   type ProjectCategory,
@@ -34,11 +39,40 @@ const FILTER_OPTIONS: FilterOption[] = [
  */
 export function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<FilterOption>("All");
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null,
   );
   const stackContainerRef = useRef<HTMLDivElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!dropdownOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setDropdownOpen(false);
+      }
+    };
+
+    window.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [dropdownOpen]);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === "All") return PROJECTS;
@@ -113,12 +147,85 @@ export function ProjectsSection() {
             </p>
           </Reveal>
 
-          {/* Filter Tabs */}
-          <Reveal delay={0.1}>
+          {/* Filter Controls: Mobile Dropdown + Desktop Tabs */}
+          <div className="relative z-30">
+            {/* Mobile Dropdown (matches mobile navigation style) */}
+            <div ref={dropdownRef} className="relative md:hidden">
+              <button
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded={dropdownOpen}
+                aria-label="Filter projects by category"
+                onClick={() => setDropdownOpen((prev) => !prev)}
+                className="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
+              >
+                <span className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-[var(--accent-highlight)]"
+                  />
+                  <span>{activeCategory}</span>
+                </span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`h-4 w-4 text-[var(--text-secondary)] transition-transform duration-200 ${
+                    dropdownOpen ? "rotate-180" : "rotate-0"
+                  }`}
+                />
+              </button>
+
+              <AnimatePresence>
+                {dropdownOpen ? (
+                  <motion.ul
+                    role="listbox"
+                    aria-label="Project categories"
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, y: -8 }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={
+                      prefersReducedMotion ? undefined : { opacity: 0, y: -6 }
+                    }
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-x-0 top-[calc(100%+8px)] z-40 flex flex-col gap-1 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-[var(--shadow-elevated)]"
+                  >
+                    {FILTER_OPTIONS.map((option) => {
+                      const isSelected = activeCategory === option;
+                      return (
+                        <li key={option} role="option" aria-selected={isSelected}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveCategory(option);
+                              setDropdownOpen(false);
+                            }}
+                            className={`flex min-h-[44px] w-full cursor-pointer items-center gap-2.5 rounded-[var(--radius-md)] px-4 text-left text-base font-medium transition-colors ${
+                              isSelected
+                                ? "bg-[var(--bg-elevated)] text-[var(--text-primary)]"
+                                : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]/60 hover:text-[var(--text-primary)]"
+                            }`}
+                          >
+                            {isSelected ? (
+                              <span
+                                aria-hidden="true"
+                                className="h-1.5 w-1.5 rounded-full bg-[var(--accent-highlight)]"
+                              />
+                            ) : null}
+                            <span>{option}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </motion.ul>
+                ) : null}
+              </AnimatePresence>
+            </div>
+
+            {/* Desktop Filter Tabs */}
             <div
               role="tablist"
               aria-label="Filter projects by category"
-              className="inline-flex flex-wrap gap-1 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
+              className="hidden flex-wrap gap-1 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 md:inline-flex"
             >
               {FILTER_OPTIONS.map((option) => {
                 const isSelected = activeCategory === option;
@@ -151,7 +258,7 @@ export function ProjectsSection() {
                 );
               })}
             </div>
-          </Reveal>
+          </div>
         </div>
 
         {/* Empty state safeguard */}

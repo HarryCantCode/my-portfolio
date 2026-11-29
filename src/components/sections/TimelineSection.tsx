@@ -24,77 +24,109 @@ export function TimelineSection() {
     const spine = spineRef.current;
     if (!container || !spine) return;
 
-    const cards = gsap.utils.toArray<HTMLElement>("[data-timeline-card]");
-    const dots = gsap.utils.toArray<HTMLElement>("[data-timeline-dot]");
+    const rows = gsap.utils.toArray<HTMLElement>("[data-timeline-row]", container);
+    const cards = gsap.utils.toArray<HTMLElement>(
+      "[data-timeline-card]",
+      container,
+    );
+    const dots = gsap.utils.toArray<HTMLElement>("[data-timeline-dot]", container);
 
     if (prefersReducedMotion) {
       gsap.set(spine, { scaleY: 1 });
-      gsap.set(cards, { opacity: 1, x: 0 });
+      gsap.set(cards, { opacity: 1, x: 0, y: 0, scale: 1 });
       gsap.set(dots, { scale: 1, opacity: 1 });
       return;
     }
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        spine,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: container,
-            start: "top 72%",
-            end: "bottom 72%",
-            scrub: 0.4,
-          },
-        },
-      );
+    const mm = gsap.matchMedia();
 
-      cards.forEach((card, index) => {
-        const fromX = index % 2 === 0 ? -28 : 28;
+    mm.add(
+      {
+        isDesktop: "(min-width: 768px)",
+        isMobile: "(max-width: 767px)",
+      },
+      (context) => {
+        const isDesktop = Boolean(context.conditions?.isDesktop);
+        const horizontalOffset = isDesktop ? 120 : 56;
+
         gsap.fromTo(
-          card,
-          { opacity: 0, x: fromX },
+          spine,
+          { scaleY: 0 },
           {
-            opacity: 1,
-            x: 0,
-            duration: 0.65,
-            ease: "power3.out",
+            scaleY: 1,
+            ease: "none",
             scrollTrigger: {
-              trigger: card,
-              start: "top 82%",
-              once: true,
+              trigger: container,
+              start: "top 72%",
+              end: "bottom 72%",
+              scrub: 0.5,
             },
           },
         );
-      });
 
-      dots.forEach((dot) => {
-        gsap.fromTo(
-          dot,
-          { scale: 0.4, opacity: 0.35 },
-          {
-            scale: 1,
-            opacity: 1,
-            duration: 0.4,
-            ease: "back.out(1.7)",
+        rows.forEach((row, index) => {
+          const card = row.querySelector<HTMLElement>("[data-timeline-card]");
+          const dot = row.querySelector<HTMLElement>("[data-timeline-dot]");
+          if (!card) return;
+
+          // Even rows slide left -> right; odd rows slide right -> left
+          const fromX = index % 2 === 0 ? -horizontalOffset : horizontalOffset;
+          const startPct = Math.max(82, 90 - index * 2);
+          const endPct = Math.max(50, 58 - index * 2);
+
+          const tl = gsap.timeline({
             scrollTrigger: {
-              trigger: dot,
-              start: "top 78%",
-              once: true,
+              trigger: row,
+              start: `top ${startPct}%`,
+              end: `top ${endPct}%`,
+              scrub: 0.85,
+              invalidateOnRefresh: true,
             },
-          },
-        );
-      });
-    }, containerRef);
+          });
 
-    return () => ctx.revert();
+          tl.fromTo(
+            card,
+            {
+              opacity: 0,
+              x: fromX,
+              y: 16,
+              scale: 0.96,
+            },
+            {
+              opacity: 1,
+              x: 0,
+              y: 0,
+              scale: 1,
+              duration: 1,
+              ease: "power3.out",
+            },
+            0,
+          );
+
+          if (dot) {
+            tl.fromTo(
+              dot,
+              { scale: 0.4, opacity: 0.35 },
+              {
+                scale: 1,
+                opacity: 1,
+                duration: 0.55,
+                ease: "back.out(1.7)",
+              },
+              0.15,
+            );
+          }
+        });
+      },
+    );
+
+    return () => mm.revert();
   }, [prefersReducedMotion]);
 
   return (
     <section
       id="journey"
-      className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-20 sm:py-28"
+      className="relative overflow-x-clip border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -126,6 +158,7 @@ export function TimelineSection() {
               return (
                 <div
                   key={item.id}
+                  data-timeline-row
                   className="relative grid items-center gap-6 md:grid-cols-2"
                 >
                   {/* Center node dot */}

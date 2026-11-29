@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowUpRight,
   Check,
@@ -10,8 +12,14 @@ import {
   Send,
 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const CONTACT_HEADING = "Let's build intelligent experiences.";
+const CONTACT_HEADING_WORDS = CONTACT_HEADING.split(" ");
 
 interface FormErrors {
   name?: string;
@@ -24,7 +32,48 @@ interface FormErrors {
  * and an accessible, forgiving inquiry form.
  */
 export function ContactSection() {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const prefersReducedMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const heading = headingRef.current;
+    if (!heading) return;
+
+    const words = gsap.utils.toArray<HTMLElement>(
+      "[data-contact-word]",
+      heading,
+    );
+    if (words.length === 0) return;
+
+    if (prefersReducedMotion) {
+      gsap.set(words, { opacity: 1, y: 0 });
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        words,
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.14,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: heading,
+            start: "top 92%",
+            end: "top 64%",
+            scrub: 0.65,
+            invalidateOnRefresh: true,
+          },
+        },
+      );
+    }, headingRef);
+
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -94,9 +143,28 @@ export function ContactSection() {
               <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent-highlight)]">
                 05 / Contact
               </p>
-              <h2 className="text-3xl font-bold text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-                Let&apos;s build intelligent experiences.
-              </h2>
+            </Reveal>
+
+            <h2
+              ref={headingRef}
+              aria-label={CONTACT_HEADING}
+              className="text-3xl font-bold text-[var(--text-primary)] sm:text-4xl lg:text-5xl"
+            >
+              {CONTACT_HEADING_WORDS.map((word, index) => (
+                <Fragment key={`${word}-${index}`}>
+                  <span
+                    data-contact-word
+                    aria-hidden="true"
+                    className="inline-block will-change-transform"
+                  >
+                    {word}
+                  </span>
+                  {index < CONTACT_HEADING_WORDS.length - 1 ? " " : null}
+                </Fragment>
+              ))}
+            </h2>
+
+            <Reveal delay={0.18}>
               <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Open to
                 AI automation builds, integrating AI into web applications,

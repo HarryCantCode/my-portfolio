@@ -31,7 +31,7 @@ export interface SkillPillar {
   eyebrow: string;
   description: string;
   capabilities: string[];
-  span: "wide" | "standard";
+  span: "wide" | "standard" | "compact";
 }
 
 export interface TimelineItem {
@@ -55,25 +55,25 @@ export const PROFILE = {
   role: "AI Engineer & Web/UI Developer",
   school: "BSIT — STI College",
   educationDetail:
-    "Took Bachelor of Science in Information Technology (BSIT) at STI College",
+    "Took Bachelor of Science in Information Technology (BSIT) at STI College, where I have developed a strong foundation in software engineering, web development, and AI technologies. Through academic training and hands-on projects, I continue to expand my expertise in building intelligent applications, automation systems, and impactful digital experiences.",
   avatar: "/images/profile.jpg",
   email: "jhonharryaga01@gmail.com",
   location: "Philippines",
   availability: "Available for AI & Web Projects",
   heroIntro:
-    "Designing intelligent web applications, autonomous AI workflows, and tactile user interfaces that bridge engineered precision with human-centered design.",
+    "Designing and developing scalable web applications, integrate AI into real-world products, and build automation systems that simplify operations and deliver meaningful user experiences.",
   aboutStatement:
-    "I build AI-powered systems, automated pipelines, and expressive web interfaces where every interaction feels intentional.",
+    "I build intelligent web applications, AI-powered solutions, and automation systems that simplify complex workflows.",
   bioParagraphs: [
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-    "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Combining foundations from taking BSIT at STI College with hands-on AI engineering and UI design, I craft scalable digital products from architecture to micro-interaction.",
+    "I am an AI Software Engineer specializing in modern web development, intelligent automation, and AI-powered software solutions. Passionate about turning ambitious ideas into impactful digital products, I design and build systems that streamline operations, empower users, and simplify complex workflows. My approach combines technical precision with thoughtful design to create scalable, reliable, and user-focused experiences that drive real-world results.",
   ],
   coreDisciplines: [
-    "AI Automation",
     "AI Integration",
-    "AI Engineering",
-    "Web Development",
-    "UI Designing",
+    "Workflow Automation",
+    "Frontend Development",
+    "Backend Development",
+    "UI/UX Design",
+    "System Architecture",
   ],
   socials: [
     {
@@ -219,79 +219,94 @@ export const PROJECTS: ProjectItem[] = [
 
 export const SKILL_PILLARS: SkillPillar[] = [
   {
-    id: "ai-automation",
+    id: "ai-integration",
     indexLabel: "01",
-    title: "AI Automation",
-    eyebrow: "WORKFLOWS",
+    title: "AI Integration",
+    eyebrow: "INTELLIGENT PRODUCTS",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Designing autonomous multi-step pipelines, scheduled agent workflows, and webhook automations that eliminate repetitive manual tasks.",
+      "Embedding LLMs, RAG pipelines, conversational copilots, and context-aware features directly into production websites and applications.",
     capabilities: [
-      "Agentic Pipelines",
-      "Webhook Orchestration",
-      "API Triggers",
-      "Task Scheduling",
+      "Streaming LLM UI",
+      "RAG Search",
+      "Prompt Systems",
+      "Model APIs",
     ],
     span: "wide",
   },
   {
-    id: "ai-integration",
+    id: "workflow-automation",
     indexLabel: "02",
-    title: "Integrating AI to Websites & Apps",
-    eyebrow: "PRODUCT INTEGRATION",
+    title: "Workflow Automation",
+    eyebrow: "OPERATIONS",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Embedding conversational copilots, smart search, and generative features directly into production web interfaces.",
+      "Designing autonomous multi-step pipelines, scheduled agent workflows, and webhook integrations that eliminate repetitive manual tasks.",
     capabilities: [
-      "Streaming LLM UI",
-      "RAG Search",
-      "Smart Forms",
-      "API Connectors",
+      "Agentic Pipelines",
+      "Webhook Orchestration",
+      "Task Scheduling",
+      "API Triggers",
     ],
-    span: "standard",
+    span: "compact",
   },
   {
-    id: "ai-engineering",
+    id: "frontend-development",
     indexLabel: "03",
-    title: "AI Engineering",
-    eyebrow: "SYSTEMS",
+    title: "Frontend Development",
+    eyebrow: "CLIENT ENGINEERING",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Architecting reliable prompt systems, structured outputs, context pipelines, and guardrails for predictable AI behavior.",
-    capabilities: [
-      "Prompt Architecture",
-      "Structured Outputs",
-      "Eval Harnesses",
-      "Context Engineering",
-    ],
-    span: "standard",
-  },
-  {
-    id: "web-development",
-    indexLabel: "04",
-    title: "Web Development",
-    eyebrow: "FULL-STACK",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Engineering fast, accessible, SEO-ready web applications with modern TypeScript, React, and Next.js architectures.",
+      "Building fast, responsive, accessible web interfaces with Next.js, React, TypeScript, and fluid scroll-choreographed interactions.",
     capabilities: [
       "Next.js & React",
       "TypeScript",
-      "REST & API Routes",
+      "Tailwind CSS",
       "Core Web Vitals",
     ],
-    span: "standard",
+    span: "compact",
   },
   {
-    id: "ui-designing",
+    id: "backend-development",
+    indexLabel: "04",
+    title: "Backend Development",
+    eyebrow: "SERVICES & DATA",
+    description:
+      "Engineering reliable APIs, server-side business logic, authentication flows, and database schemas built for real-world scale.",
+    capabilities: [
+      "REST & API Routes",
+      "Node.js & Python",
+      "Database Design",
+      "Auth & Security",
+    ],
+    span: "wide",
+  },
+  {
+    id: "ui-ux-design",
     indexLabel: "05",
-    title: "UI Designing",
+    title: "UI/UX Design",
     eyebrow: "CRAFT & MOTION",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Crafting cohesive design systems, responsive typography, and scroll-choreographed interfaces built for clarity.",
+      "Crafting cohesive design systems, clear visual hierarchy, and intuitive user flows grounded in WCAG AA accessibility.",
     capabilities: [
       "Design Systems",
       "Motion Choreography",
       "Prototyping",
       "WCAG AA Accessibility",
     ],
-    span: "wide",
+    span: "standard",
+  },
+  {
+    id: "system-architecture",
+    indexLabel: "06",
+    title: "System Architecture",
+    eyebrow: "INFRASTRUCTURE",
+    description:
+      "Structuring modular, maintainable software systems that connect frontend, backend, data pipelines, and AI services seamlessly.",
+    capabilities: [
+      "Modular Design",
+      "Service Integration",
+      "Scalability",
+      "Reliability",
+    ],
+    span: "standard",
   },
 ];
 

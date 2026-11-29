@@ -64,11 +64,34 @@
   top: 1rem;
 }
 
+/* Typing caret blink */
+@keyframes caret-blink {
+  0%,
+  46% {
+    opacity: 1;
+  }
+  52%,
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-caret-blink {
+  animation: caret-blink 1.05s ease-in-out infinite;
+}
+
 /* Reduced motion safeguards */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
+  }
+
+  .animate-caret-blink {
+    animation: none !important;
   }
 }

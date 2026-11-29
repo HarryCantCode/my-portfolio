@@ -96,7 +96,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[var(--radius-xl)] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-elevated)] sm:p-8"
+            data-lenis-prevent
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-[var(--radius-xl)] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-elevated)] sm:p-8"
             initial={
               prefersReducedMotion
                 ? false

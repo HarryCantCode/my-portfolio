@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
-import { Button } from "@/components/ui/Button";
 
 const NAV_ITEMS = [
   { id: "about", label: "About" },
@@ -14,7 +13,7 @@ const NAV_ITEMS = [
 ] as const;
 
 /**
- * Restrained editorial sticky header with active-section indicator and mobile drawer.
+ * Restrained editorial sticky header with centered desktop links and mobile drawer.
  */
 export function Navbar() {
   const [activeId, setActiveId] = useState<string>("hero");
@@ -62,7 +61,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-end px-4 py-3.5 sm:px-6 md:justify-between lg:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-end px-4 py-3.5 sm:px-6 md:justify-center lg:px-8">
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-2 md:flex"
@@ -95,20 +94,6 @@ export function Navbar() {
             );
           })}
         </nav>
-
-        <div className="hidden md:block">
-          <Button
-            href="#contact"
-            size="sm"
-            variant="secondary"
-            onClick={(event) => {
-              event.preventDefault();
-              handleNavClick("contact");
-            }}
-          >
-            Let&apos;s Talk
-          </Button>
-        </div>
 
         <button
           type="button"

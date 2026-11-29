@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "motion/react";
-import { ArrowUpRight, GraduationCap } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -24,6 +23,42 @@ export function HeroSection() {
 
   const { scrollTo } = useSmoothScroll();
   const prefersReducedMotion = useReducedMotion();
+
+  const fullName = `${PROFILE.name}.`;
+  const [typedCount, setTypedCount] = useState(fullName.length);
+  const [isTyping, setIsTyping] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setTypedCount(fullName.length);
+      setIsTyping(false);
+      return;
+    }
+
+    setTypedCount(0);
+    setIsTyping(true);
+
+    let current = 0;
+    let timeoutId: ReturnType<typeof setTimeout>;
+
+    const typeNext = () => {
+      current += 1;
+      setTypedCount(current);
+
+      if (current < fullName.length) {
+        const nextChar = fullName[current];
+        const delay =
+          nextChar === " " ? 130 : nextChar === "." ? 145 : 85;
+        timeoutId = setTimeout(typeNext, delay);
+      } else {
+        setIsTyping(false);
+      }
+    };
+
+    timeoutId = setTimeout(typeNext, 280);
+
+    return () => clearTimeout(timeoutId);
+  }, [fullName, prefersReducedMotion]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -57,22 +92,6 @@ export function HeroSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Left editorial column */}
           <div className="lg:col-span-7">
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-7 flex flex-wrap items-center gap-3"
-            >
-              <Badge variant="accent">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-highlight)]" />
-                {PROFILE.availability}
-              </Badge>
-              <Badge variant="subtle">
-                <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-                {PROFILE.school}
-              </Badge>
-            </motion.div>
-
             <motion.h1
               initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
@@ -85,9 +104,36 @@ export function HeroSection() {
               <span className="mb-2 block font-sans text-lg font-medium tracking-normal text-[var(--text-secondary)] sm:text-xl lg:text-2xl">
                 Hello, I am
               </span>
-              <span className="block font-display text-5xl leading-[0.98] font-extrabold tracking-tight text-[var(--text-primary)] sm:text-6xl lg:text-7xl">
-                {PROFILE.name}
-                <span className="text-[var(--accent-highlight)]">.</span>
+              <span
+                aria-label={fullName}
+                className="relative inline-block pr-[0.2em] font-display text-5xl leading-[0.98] font-extrabold tracking-tight text-[var(--text-primary)] sm:text-6xl lg:text-7xl"
+              >
+                {/* Invisible sizer prevents layout shift while characters type in */}
+                <span className="invisible select-none" aria-hidden="true">
+                  {fullName}
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 inline-flex items-baseline whitespace-nowrap"
+                >
+                  <span>
+                    {PROFILE.name.slice(
+                      0,
+                      Math.min(typedCount, PROFILE.name.length),
+                    )}
+                  </span>
+                  {typedCount >= fullName.length ? (
+                    <span className="text-[var(--accent-highlight)]">.</span>
+                  ) : null}
+                  {!prefersReducedMotion ? (
+                    <span
+                      className={`ml-[0.08em] inline-block h-[0.84em] w-[3px] shrink-0 translate-y-[0.04em] rounded-full bg-[var(--accent-highlight)] sm:w-[4px] ${
+                        isTyping ? "opacity-100" : "animate-caret-blink"
+                      }`}
+                    />
+                  ) : null}
+                </span>
               </span>
             </motion.h1>
 
@@ -101,10 +147,8 @@ export function HeroSection() {
               }}
               className="mt-4 font-display text-xl font-medium tracking-tight text-[var(--text-secondary)] sm:text-2xl"
             >
-              <span className="text-[var(--accent-highlight)]">
-                AI Engineer
-              </span>{" "}
-              &amp; Web/UI Developer
+              <span className="text-[var(--accent-highlight)]">AI</span>{" "}
+              Software Engineer
             </motion.p>
 
             <motion.p
@@ -128,25 +172,28 @@ export function HeroSection() {
                 delay: 0.32,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="mt-8 flex flex-wrap items-center gap-4"
+              className="mt-8 flex flex-wrap items-center gap-6"
             >
-              <Button
+              <a
                 href="#projects"
-                variant="accent"
-                size="lg"
                 onClick={(event) => {
                   event.preventDefault();
                   scrollTo("#projects");
                 }}
+                className="group inline-flex min-h-[48px] items-center gap-2 px-1 py-3 text-base font-medium text-white underline decoration-white/45 underline-offset-4 transition-colors hover:decoration-white"
               >
                 <span>Explore Projects</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
 
               <Button
                 href="#contact"
-                variant="secondary"
+                variant="accent"
                 size="lg"
+                className="min-h-[54px] px-8 py-3.5 text-lg"
                 onClick={(event) => {
                   event.preventDefault();
                   scrollTo("#contact");

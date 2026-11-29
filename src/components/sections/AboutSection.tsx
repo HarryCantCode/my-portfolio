@@ -54,9 +54,7 @@ export function AboutSection() {
                 </div>
               </div>
               <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                {PROFILE.educationDetail}. Lorem ipsum dolor sit amet,
-                consectetur adipiscing elit, combining information technology
-                foundations with applied AI and UI engineering.
+                {PROFILE.educationDetail}
               </p>
 
               <div className="mt-5 border-t border-[var(--border-subtle)] pt-5">
