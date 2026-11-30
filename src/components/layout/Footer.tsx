@@ -19,7 +19,7 @@ export function Footer() {
             {PROFILE.name}
           </p>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
-            &copy; 2026 {PROFILE.name}. {PROFILE.school}.
+            &copy; 2026 {PROFILE.name}.
           </p>
         </div>
 
