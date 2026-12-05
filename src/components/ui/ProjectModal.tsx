@@ -7,6 +7,7 @@ import { type ProjectItem } from "@/data/portfolio";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ProjectPlaceholder } from "@/components/ui/ProjectPlaceholder";
+import { ProjectMediaGallery } from "@/components/ui/ProjectMediaGallery";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -136,11 +137,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </button>
             </div>
 
-            <ProjectPlaceholder
-              variant={project.placeholderVariant}
-              indexLabel={project.indexLabel}
-              className="mb-6"
-            />
+            {project.images && project.images.length > 0 ? (
+              <ProjectMediaGallery
+                key={project.id}
+                images={project.images}
+                className="mb-6"
+              />
+            ) : (
+              <ProjectPlaceholder
+                variant={project.placeholderVariant}
+                indexLabel={project.indexLabel}
+                className="mb-6"
+              />
+            )}
 
             <p className="mb-6 text-base leading-relaxed text-[var(--text-secondary)]">
               {project.summary}

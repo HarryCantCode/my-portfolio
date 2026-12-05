@@ -7,6 +7,12 @@ export type PlaceholderVariant =
   | "terminal"
   | "canvas";
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface ProjectItem {
   id: string;
   indexLabel: string;
@@ -20,6 +26,7 @@ export interface ProjectItem {
   highlights: string[];
   techStack: string[];
   placeholderVariant: PlaceholderVariant;
+  images?: ProjectImage[];
   liveUrl: string;
   repoUrl: string;
 }
@@ -96,28 +103,47 @@ export const PROFILE = {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "nexus-agent-orchestrator",
+    id: "free-ai-agent-browser",
     indexLabel: "01",
-    title: "Nexus Agent Orchestrator",
+    title: "Free Lightweight Browser Automation AI Agent",
     category: "AI Automation",
     year: "2026",
     tagline:
-      "Multi-step autonomous workflow engine connecting LLM agents to business webhooks and APIs.",
+      "Lightweight Python CLI agent automating live Edge, Chrome, and Chromium workflows on the free-tier Gemini API.",
     summary:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.",
+      "A lightweight Python CLI agent that automates real-world browser workflows such as composing and reading emails, playing YouTube videos/music, messaging on social media, and scraping structured data—inside a live, visible Microsoft Edge, Chrome, or Chromium window. Built to run on the free-tier Gemini API, it replaces expensive screenshot-based vision loops with a custom DOM Page Distiller that extracts compact, numbered interactive elements (including Shadow DOM and iframes), pairs them with configurable safety trust modes and SQLite crash-recovery memory, and supports automatic multi-provider LLM failover.",
     challenge:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas mattis. Sed convallis tristique sem. Proin ut ligula vel nunc egestas porttitor.",
+      "Screenshot-based browser vision agents burn high token quotas, hit free-tier rate limits quickly, lose authenticated sessions across runs, and risk executing unintended sensitive or destructive actions on live user accounts.",
     solution:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi lectus risus, iaculis vel, suscipit quis, luctus non, massa. Fusce ac turpis quis ligula lacinia aliquet.",
+      "Replaced vision loops with a custom DOM PageDistiller over CDP-attached persistent profiles, paired with ordered multi-key/multi-provider LLM failover, a four-mode SafetyGuard approval gate, and SQLite state persistence for crash recovery and dataset export.",
     highlights: [
-      "Event-driven node graph with real-time execution telemetry",
-      "Deterministic retry & structured JSON schema validation",
-      "Role-scoped webhook triggers and human-in-the-loop approvals",
+      "Built a custom PageDistiller that reads deep DOM trees (including Shadow DOM and iframes) and distills pages into compact, numbered interactive snapshots. This cuts token usage and latency compared to vision-based screenshot loops.",
+      "Implemented an ordered failover chain across multiple Gemini API keys, fallback Gemini models, and OpenAI-compatible providers (Groq, OpenRouter, OpenAI, Ollama). Configurable speed profiles (fast, normal, careful) and backoff delays keep tasks running smoothly under free-tier rate limits.",
+      "Engineered a SafetyGuard with four explicit trust modes (strict, balanced, readonly, turbo) to gate sensitive actions, domain transitions, and destructive operations before execution.",
+      "Connects to a live, user-authenticated browser session over local or remote CDP using isolated persistent profiles (profiles/edge), eliminating repeated logins.",
+      "Persists task progress, user preferences, and scraped datasets (tables, cards, links) in SQLite for crash recovery and recall. Includes one-command exports to CSV, JSON, and Markdown.",
     ],
-    techStack: ["Next.js", "TypeScript", "LangGraph", "Node.js", "Tailwind CSS"],
-    placeholderVariant: "workflow",
-    liveUrl: "https://example.com/nexus",
-    repoUrl: "https://github.com/HarryCantCode",
+    techStack: ["Python", "Playwright", "Gemini API", "SQLite"],
+    placeholderVariant: "terminal",
+    images: [
+      {
+        src: "/images/projects/ai-agent/1-terminal.png",
+        alt: "Free Lightweight Browser Automation AI Agent CLI startup showing CDP attachment to Microsoft Edge on port 9222 and active Gemini model failover",
+        caption: "1. CLI Startup & CDP Browser Attachment",
+      },
+      {
+        src: "/images/projects/ai-agent/2-prompt.png",
+        alt: "Verified prompt and generated execution checklist in the CLI before running browser automation steps",
+        caption: "2. Prompt Verification & Execution Checklist",
+      },
+      {
+        src: "/images/projects/ai-agent/3-output.png",
+        alt: "Live Microsoft Edge window playing the requested YouTube video alongside the completed Task #71 CLI summary",
+        caption: "3. Live Browser Execution & Task Summary",
+      },
+    ],
+    liveUrl: "https://github.com/HarryCantCode/Free-AI-Agent-for-browser",
+    repoUrl: "https://github.com/HarryCantCode/Free-AI-Agent-for-browser",
   },
   {
     id: "synthwave-rag-copilot",

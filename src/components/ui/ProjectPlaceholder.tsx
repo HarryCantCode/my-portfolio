@@ -12,7 +12,6 @@ interface ProjectPlaceholderProps {
  */
 export function ProjectPlaceholder({
   variant,
-  indexLabel,
   className = "",
 }: ProjectPlaceholderProps) {
   const highlight = "#e8a87c";
@@ -25,15 +24,12 @@ export function ProjectPlaceholder({
       className={`relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] ${className}`}
     >
       {/* Top chrome hairline */}
-      <div className="relative z-10 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5">
+      <div className="relative z-10 flex items-center border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5">
         <div className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-[rgba(244,243,239,0.22)]" />
           <span className="h-2 w-2 rounded-full bg-[rgba(244,243,239,0.14)]" />
           <span className="h-2 w-2 rounded-full bg-[rgba(244,243,239,0.08)]" />
         </div>
-        <span className="font-mono text-[11px] tracking-wider text-[var(--text-muted)]">
-          SPEC // {indexLabel}
-        </span>
       </div>
 
       {/* Monochrome wireframe diagram */}

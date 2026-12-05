@@ -19,6 +19,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ProjectPlaceholder } from "@/components/ui/ProjectPlaceholder";
+import { ProjectMediaGallery } from "@/components/ui/ProjectMediaGallery";
 import { ProjectModal } from "@/components/ui/ProjectModal";
 import {
   buildCurvedPath,
@@ -1607,10 +1608,14 @@ export function ProjectsSection() {
                               className="absolute top-0 left-0 z-30"
                             />
                             <div className="overflow-hidden rounded-[var(--radius-lg)]">
-                              <ProjectPlaceholder
-                                variant={project.placeholderVariant}
-                                indexLabel={project.indexLabel}
-                              />
+                              {project.images && project.images.length > 0 ? (
+                                <ProjectMediaGallery images={project.images} />
+                              ) : (
+                                <ProjectPlaceholder
+                                  variant={project.placeholderVariant}
+                                  indexLabel={project.indexLabel}
+                                />
+                              )}
                             </div>
                           </div>
                         </div>
