@@ -141,6 +141,11 @@ export const PROJECTS: ProjectItem[] = [
         alt: "Live Microsoft Edge window playing the requested YouTube video alongside the completed Task #71 CLI summary",
         caption: "3. Live Browser Execution & Task Summary",
       },
+      {
+        src: "/images/projects/ai-agent/4-webui.png",
+        alt: "Browser AI Agent web dashboard showing attached Microsoft Edge session, Trust Mode controls, live execution checklist for Task #113, and active LLM failover statistics",
+        caption: "4. Web UI Dashboard & Live Failover Stats",
+      },
     ],
     liveUrl: "https://github.com/HarryCantCode/Free-AI-Agent-for-browser",
     repoUrl: "https://github.com/HarryCantCode/Free-AI-Agent-for-browser",
